@@ -17,8 +17,8 @@ A desktop application to create, view, read, edit and delete text files from a s
 ```
 file_manager_app/
 ├── main.py              # Entry point, starts the app
-├── ui.py                # Tkinter window (buttons, list, editor)
-├── file_operations.py   # File logic (create, list, read, save, delete)
+├── interface.py         # Tkinter window (buttons, list, editor)
+├── operations.py        # File logic (create, list, read, save, delete)
 ├── README.md
 ├── .gitignore
 └── files/               # Created automatically; your files are stored here
@@ -38,8 +38,8 @@ The code is split into two layers:
 
 | File | Responsibility |
 |---|---|
-| `file_operations.py` | Pure file logic. Raises errors, knows nothing about the UI. |
-| `ui.py` | Draws the window, calls the functions above, and shows messages. |
+| `operations.py` | Pure file logic. Raises errors, knows nothing about the UI. |
+| `interface.py` | Draws the window, calls the functions above, and shows messages. |
 | `main.py` | Creates the window and starts the event loop. |
 
 Keeping logic and interface separate makes each part easy to read, test and change.
@@ -57,5 +57,5 @@ Keeping logic and interface separate makes each part easy to read, test and chan
 
 - Warn before switching files with unsaved changes
 - Search or filter the file list
-- Rename files
+- Rename a single file or in bulk
 - Support for subfolders
